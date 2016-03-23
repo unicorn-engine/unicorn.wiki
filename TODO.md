@@ -1,6 +1,6 @@
 This list puts together some important features/fixes we want to see in the future version of Unicorn.
 
-
+- Remove threading on vcpu code (https://github.com/unicorn-engine/unicorn/issues/476)
 - Memory leaking is the biggest issue now, which should be solved before the next release (https://github.com/unicorn-engine/unicorn/issues/258)
 - More Pythonic binding (https://github.com/unicorn-engine/unicorn/issues/201)
 - PowerPC support is demanded, but still missing (https://github.com/unicorn-engine/unicorn/issues/348)
