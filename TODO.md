@@ -15,7 +15,7 @@ This list puts together some important features/fixes we want to see in the futu
 - ARM64 backend support, so Unicorn works on ARM64, not just emulate it as of now
 - New API (*uc_option*) to customize engine at runtime (https://github.com/unicorn-engine/unicorn/issues/193)
 - <del>New API (*uc_query*) to query CPU context at runtime (https://github.com/unicorn-engine/unicorn/issues/193)</del>
-- MSVC support: to enable building Unicorn using MS Visual Studio
+- <del>MSVC support: to enable building Unicorn using MS Visual Studio</del>
 - Propagate pthread errors back to `uc_emu_start()` (https://github.com/unicorn-engine/unicorn/issues/400)
 
 If you want to see other features supported, please open [new issues](https://github.com/unicorn-engine/unicorn/issues) to discuss them.
