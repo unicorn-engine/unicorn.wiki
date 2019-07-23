@@ -1,15 +1,15 @@
 * [Detecting Successful Attacks from IDS Alerts Based On Emulation of Remote Shellcodes](https://ieeexplore.ieee.org/abstract/document/8754060), COMPSAC 2019.
 
-* [One Engine To Serve 'em All: Inferring Taint Rules Without Architectural Semantics](https://www.ndss-symposium.org/ndss-paper/one-engine-to-serve-em-all-inferring-taint-rules-without-architectural-semantics/), NDSS 2019. [Source code](https://github.com/melynx/taintinduce)
+* [One Engine To Serve 'em All: Inferring Taint Rules Without Architectural Semantics](https://www.ndss-symposium.org/ndss-paper/one-engine-to-serve-em-all-inferring-taint-rules-without-architectural-semantics/), NDSS 2019. ([Source code](https://github.com/melynx/taintinduce))
 
 * [Side-Channel assessment of Open Source Hardware Wallets](https://eprint.iacr.org/2019/401.pdf), Arxiv.org 2019.
 
 * [Fast SystemC Processor Models with Unicorn](https://dl.acm.org/citation.cfm?id=3300191), Rapido 2019.
 
-* [Static Analysis of ROP Code](https://dl.acm.org/citation.cfm?id=3312494) [PDF](http://season-lab.github.io/papers/ropdissector-EUROSEC19.pdf), EuroSec 2019.
-[Source code](https://github.com/season-lab/ropdissector)
+* [Static Analysis of ROP Code](https://dl.acm.org/citation.cfm?id=3312494) , EuroSec 2019.
+([Source code](https://github.com/season-lab/ropdissector)) ([PDF](http://season-lab.github.io/papers/ropdissector-EUROSEC19.pdf))
 
-* [Unicorefuzz: On the Viability of Emulation for Kernelspace Fuzzing](https://www.usenix.org/conference/woot19/presentation/maier), WOOT 2019. [Source code](https://github.com/fgsect/unicorefuzz)
+* [Unicorefuzz: On the Viability of Emulation for Kernelspace Fuzzing](https://www.usenix.org/conference/woot19/presentation/maier), WOOT 2019. ([Source code](https://github.com/fgsect/unicorefuzz))
 
 * [HookTracer: A System for Automated and Accessible API Hooks Analysis](https://www.sciencedirect.com/science/article/pii/S1742287619301604), DFRWS 2019.
 
@@ -19,10 +19,10 @@
 
 * [Accurate and Scalable Cross-Architecture Cross-OS Binary Code Search with Emulation](https://ieeexplore.ieee.org/abstract/document/8338420), IEEE Transactions on Software Engineering 2018.
 
-* [Syntia: Synthesizing the Semantics of Obfuscated Code](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/blazytko), Usenix Security 2017.
+* [Syntia: Synthesizing the Semantics of Obfuscated Code](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/blazytko), Usenix Security 2017. ([Source code](https://github.com/rub-sysSec/syntia))
 
 * [An Improved Method to Unveil Malware’s Hidden Behavior](https://link.springer.com/chapter/10.1007/978-3-319-75160-3_22), Inscrypt 2017.
 
 * [Return-Oriented Programme Evolution with ROPER: A proof of concept](https://dl.acm.org/citation.cfm?id=3082508), GECCO 2017.
 
-* [ROPMEMU: A Framework for the Analysis of Complex Code-Reuse Attacks](https://dl.acm.org/citation.cfm?id=2897845.2897894), AsiaCCS 2016. [Source code](https://github.com/Cisco-Talos/ROPMEMU)
+* [ROPMEMU: A Framework for the Analysis of Complex Code-Reuse Attacks](https://dl.acm.org/citation.cfm?id=2897845.2897894), AsiaCCS 2016. ([Source code](https://github.com/Cisco-Talos/ROPMEMU))
