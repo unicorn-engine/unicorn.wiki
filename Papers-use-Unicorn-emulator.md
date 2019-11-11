@@ -1,4 +1,4 @@
-* [Scalable Translation Validation of UnverifiedLegacy OS Code](http://theory.stanford.edu/~barrett/fmcad/papers/FMCAD2019_paper_77.pdf), Oct FMCAD 2019.
+* [Scalable Translation Validation of Unverified Legacy OS Code](http://theory.stanford.edu/~barrett/fmcad/papers/FMCAD2019_paper_77.pdf), Oct FMCAD 2019.
 
 * [Detecting Successful Attacks from IDS Alerts Based On Emulation of Remote Shellcodes](https://ieeexplore.ieee.org/abstract/document/8754060), COMPSAC 2019.
 
