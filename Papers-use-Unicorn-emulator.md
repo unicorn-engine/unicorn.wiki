@@ -1,3 +1,5 @@
+* [Scalable Translation Validation of UnverifiedLegacy OS Code](http://theory.stanford.edu/~barrett/fmcad/papers/FMCAD2019_paper_77.pdf), FMCAD 2019.
+
 * [Detecting Successful Attacks from IDS Alerts Based On Emulation of Remote Shellcodes](https://ieeexplore.ieee.org/abstract/document/8754060), COMPSAC 2019.
 
 * [One Engine To Serve 'em All: Inferring Taint Rules Without Architectural Semantics](https://www.ndss-symposium.org/ndss-paper/one-engine-to-serve-em-all-inferring-taint-rules-without-architectural-semantics/), NDSS 2019. ([Source code](https://github.com/melynx/taintinduce))
