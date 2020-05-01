@@ -1,3 +1,5 @@
+* [Efficient Binary-Level Coverage Analysis](https://arxiv.org/abs/2004.14191), arXiv:2004.14191, 2020.
+
 * [Scalable Translation Validation of Unverified Legacy OS Code](http://theory.stanford.edu/~barrett/fmcad/papers/FMCAD2019_paper_77.pdf), FMCAD 2019.
 
 * [Detecting Successful Attacks from IDS Alerts Based On Emulation of Remote Shellcodes](https://ieeexplore.ieee.org/abstract/document/8754060), COMPSAC 2019.
