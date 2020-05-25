@@ -1,3 +1,5 @@
+* [BaseSAFE: Baseband SAnitized Fuzzing through Emulation](https://arxiv.org/abs/2005.07797), arXiv:2005.07797, 2020,
+
 * [Efficient Binary-Level Coverage Analysis](https://arxiv.org/abs/2004.14191), arXiv:2004.14191, 2020.
 
 * [Scalable Translation Validation of Unverified Legacy OS Code](http://theory.stanford.edu/~barrett/fmcad/papers/FMCAD2019_paper_77.pdf), FMCAD 2019.
