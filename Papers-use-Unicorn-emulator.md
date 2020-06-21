@@ -1,3 +1,5 @@
+* [Hooktracer: Automatic Detection and Analysis of Keystroke Loggers Using Memory Forensics](https://www.sciencedirect.com/science/article/pii/S0167404820301450), Computers & Security Volume 962
+
 * [BaseSAFE: Baseband SAnitized Fuzzing through Emulation](https://arxiv.org/abs/2005.07797), arXiv:2005.07797, 2020,
 
 * [Efficient Binary-Level Coverage Analysis](https://arxiv.org/abs/2004.14191), ESEC/FSE 2020. ([Source code](https://github.com/abenkhadra/bcov))
