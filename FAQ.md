@@ -44,3 +44,7 @@ Yes, it’s possible but that is not Unicorn’s goal and there is no simple swi
 
 See [TODO](https://github.com/unicorn-engine/unicorn/wiki/TODO) and [coding convention](https://github.com/unicorn-engine/unicorn/wiki/Coding-Convention
 ).
+
+## Which qemu version is Unicorn based on?
+
+Prior to 2.0.0, Unicorn is based on qemu 2.2.1. After that, Unicorn is based on qemu 5.0.1. 
