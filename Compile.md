@@ -23,6 +23,7 @@ $ brew install cmake pkg-config
 ```bash
 $ mkdir build; cd build
 $ cmake .. -DCMAKE_BUILD_TYPE=Release
+$ make
 ```
 
 ### Native build on Windows, with MSVC
@@ -82,6 +83,7 @@ pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake
 ```
 mkdir build; cd build
 /mingw64/bin/cmake .. -G "MSYS Makefiles" -DCMAKE_C_OMPILER=/mingw64/bin/gcc -DCMAKE_MAKE_PROGRAM=/mingw64/bin/mingw32-make.exe -DCMAKE_AR=/mingw64/bin/ar
+mingw32-make
 ```
 
 ### Cross build from Linux host to other arch
@@ -99,4 +101,5 @@ $ sudo apt install gcc-arm-linux-gnueabihf
 ```
 $ mkdir build; cd build
 $ cmake .. -DCMAKE_C_COMPILER=gcc-arm-linux-gnueabihf
+$ make
 ```
