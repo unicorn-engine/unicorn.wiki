@@ -27,7 +27,7 @@ $ cmake .. -DCMAKE_BUILD_TYPE=Release
 
 ### Native build on Windows, with MSVC
 
-This builds Unicorn2 on Windows, using Microsoft MSVC compiler. The output is `unicorn.dll`.
+This builds Unicorn2 on Windows, using Microsoft MSVC compiler.
 
 - Require `cmake` & `Microsoft Visual Studio`.
 
@@ -49,7 +49,7 @@ msbuild unicorn.sln -p:Plaform=Win32 -p:Configuration=Release
 
 ### Cross build from Linux host to Windows, with Mingw
 
-This cross-builds Unicorn2 from **Linux host** to Windows, using `Mingw` compiler. The output is `libunicorn.dll`
+This cross-builds Unicorn2 from **Linux host** to Windows, using `Mingw` compiler.
 
 - Install required package.
 
@@ -67,7 +67,7 @@ $ make
 
 ### Native build on Windows host, with MSYS2/Mingw
 
-This builds Unicorn2 on **Windows host**, using **MSYS2/Mingw** compiler. The output is `libunicorn.dll`
+This builds Unicorn2 on **Windows host**, using **MSYS2/Mingw** compiler.
 
 This requires MSYS2 to be installed on Windows machine. You need to download & install MSYS2 from https://www.msys2.org.
 
@@ -86,7 +86,7 @@ mkdir build; cd build
 
 ### Cross build from Linux host to other arch
 
-This cross-builds Unicorn2 from **Linux host** to other arch, using cross compiler. The output is `libunicorn.so`
+This cross-builds Unicorn2 from **Linux host** to other arch, using cross compiler.
 
 - Install cross compiler package. For example, cross compile to ARM require below command.
 
