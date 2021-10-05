@@ -39,3 +39,8 @@ To provide end users with simple API, Unicorn does lots of dirty hacks within qe
 ## Is there anyway to disable softmmu to speed up execution?
 
 Yes, it’s possible but that is not Unicorn’s goal and there is no simple switch in qemu to disable softmmu.
+
+## I'd like to make contributions, where do I start?
+
+See [TODO](https://github.com/unicorn-engine/unicorn/wiki/TODO) and [coding convention](https://github.com/unicorn-engine/unicorn/wiki/Coding-Convention
+).
