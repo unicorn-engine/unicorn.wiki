@@ -1,27 +1,28 @@
-This HOWTO introduces how to build Unicorn2 natively on Linux/Mac/Windows,
-or cross-build to Windows from Linux host.
+This HOWTO introduces how to build Unicorn2 natively on Linux/Mac/Windows or cross-build to Windows from Linux host.
 
-## Native build on Linux/MacOS
+## Native build on Linux/macOS
 
-This builds Unicorn2 on Linux/MacOS. The output is `libunicorn.so` or `libunicorn.dylib`, respectively.
+This builds Unicorn2 on Linux/macOS. Note that this also applies to Apple Silicon M1 users.
 
-- Require `cmake` & `pkg-config` packages (besides `gcc`/`clang` compiler):
+- Install `cmake` and `pkg-config` with your favorite package manager:
 
-```
+Ubuntu:
+
+``` bash
 $ sudo apt install cmake pkg-config
+```
+
+macOS:
+
+```bash
+$ brew install cmake pkg-config
 ```
 
 - Build with the following commands.
 
-```
+```bash
 $ mkdir build; cd build
 $ cmake .. -DCMAKE_BUILD_TYPE=Release
-```
-
-Then run the sample `sample_riscv` with:
-
-```
-$ ./sample_riscv
 ```
 
 ### Native build on Windows, with MSVC
@@ -32,7 +33,7 @@ This builds Unicorn2 on Windows, using Microsoft MSVC compiler. The output is `u
 
 - From Visual Studio Command Prompt, build with the following commands.
 
-```
+```bash
 mkdir build; cd build
 cmake .. -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release
 nmake
@@ -40,10 +41,10 @@ nmake
 
 Note, other generators like `Ninja` and `Visual Studio 16 2019` would also work.
 
-Then run the sample `sample_riscv` with:
-
 ```
-sample_riscv.exe
+mkdir build; cd build
+cmake .. -G "Visual Studio 16 2019" -A "win32" -DCMAKE_BUILD_TYPE=Release
+msbuild unicorn.sln -p:Plaform=Win32 -p:Configuration=Release
 ```
 
 ### Cross build from Linux host to Windows, with Mingw
@@ -60,7 +61,8 @@ $ sudo apt install mingw-w64-x86-64-dev
 
 ```
 $ mkdir build; cd build
-$ ../cmake.sh mingw
+$ cmake .. -DCMAKE_TOOLCHAIN_FILE=../mingw64-w64.cmake
+$ make
 ```
 
 ### Native build on Windows host, with MSYS2/Mingw
@@ -92,9 +94,9 @@ This cross-builds Unicorn2 from **Linux host** to other arch, using cross compil
 $ sudo apt install gcc-arm-linux-gnueabihf
 ```
 
-- Build Unicorn and samples with the following commands (note that you need to specify compiler with CC).
+- Build Unicorn and samples with the following commands. The compiler name differs according to your targets.
 
 ```
 $ mkdir build; cd build
-$ CC=arm-linux-gnueabihf-gcc ../cmake.sh
+$ cmake .. -DCMAKE_C_COMPILER=gcc-arm-linux-gnueabihf
 ```
