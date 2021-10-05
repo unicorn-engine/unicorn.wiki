@@ -68,6 +68,8 @@ You may get the possible values from this [page](https://developer.android.com/n
 
 Unicorn2 support cross-build for `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64`.
 
+Note the build is only tested and guaranteed to work under Linux, however, other systems may still work.
+
 ## Cross build from Linux host to Windows, with Mingw
 
 This cross-builds Unicorn2 from **Linux host** to Windows, using `Mingw` compiler.
