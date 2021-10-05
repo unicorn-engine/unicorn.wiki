@@ -66,7 +66,7 @@ make
 
 You may get the possible values from this [page](https://developer.android.com/ndk/guides/cmake).
 
-Unicorn2 support cross-build for `armeabi-v7a`, `arm64-v8a` and `x86_64`.
+Unicorn2 support cross-build for `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64`.
 
 ## Cross build from Linux host to Windows, with Mingw
 
