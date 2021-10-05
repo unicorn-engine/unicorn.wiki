@@ -81,7 +81,7 @@ pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake
 
 ```
 mkdir build; cd build
-../cmake.sh msys
+/mingw64/bin/cmake .. -G "MSYS Makefiles" -DCMAKE_C_OMPILER=/mingw64/bin/gcc -DCMAKE_MAKE_PROGRAM=/mingw64/bin/mingw32-make.exe -DCMAKE_AR=/mingw64/bin/ar
 ```
 
 ### Cross build from Linux host to other arch
