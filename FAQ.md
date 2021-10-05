@@ -34,6 +34,6 @@ Note that for cortex-m `exec_return`, Unicorn has a magic software exception wit
 
 To provide end users with simple API, Unicorn does lots of dirty hacks within qemu code which prevents it from sync painlessly.
 
-## Is there anyway to disable softmmu to speed up execution,
+## Is there anyway to disable softmmu to speed up execution?
 
 Yes, it’s possible but that is not Unicorn’s goal and there is no simple switch in qemu to disable softmmu.
