@@ -70,9 +70,9 @@ $ make
 
 This builds Unicorn2 on **Windows host**, using **MSYS2/Mingw** compiler.
 
-This requires MSYS2 to be installed on Windows machine. You need to download & install MSYS2 from https://www.msys2.org.
+This requires MSYS2 to be installed on the Windows machine. You need to download & install MSYS2 from https://www.msys2.org.
 
-Then from MSYS2 console, install required packages:
+Then from MSYS2 console, install packages below:
 
 ```
 pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake
@@ -82,15 +82,17 @@ pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake
 
 ```
 mkdir build; cd build
-cmake .. -G "MSYS Makefiles" -DCMAKE_C_COMPILER=/mingw64/bin/gcc.exe -DCMAKE_MAKE_PROGRAM=/mingw64/bin/mingw32-make.exe -DCMAKE_AR=/mingw64/bin/ar.exe -DUNICORN_ARCH=x86
+/mingw64/bin/cmake .. -G "MSYS Makefiles" -DCMAKE_C_COMPILER=/mingw64/bin/gcc.exe -DCMAKE_MAKE_PROGRAM=/mingw64/bin/mingw32-make.exe -DCMAKE_AR=/mingw64/bin/ar.exe -DUNICORN_ARCH=x86
 mingw32-make
 ```
 
-### Cross build from Linux host to other arch
+Note that the way to build on MSYS changes as time goes, please keep in mind that always use the cmake shipped with mingw64 and choose MSYS Makefiles.
 
-This cross-builds Unicorn2 from **Linux host** to other arch, using cross compiler.
+### Cross build from Linux host to other architectures
 
-- Install cross compiler package. For example, cross compile to ARM require below command.
+This cross-builds Unicorn2 from **Linux host** to other architectures, using a cross compiler.
+
+- Install cross compiler package. For example, cross-compile to ARM requires the below command.
 
 ```
 $ sudo apt install gcc-arm-linux-gnueabihf
