@@ -47,3 +47,7 @@ void a_function(void)
     }
 }
 ```
+
+## Make sure your feature works in all architectures
+
+If you are working to add new features, make it available across all architectures if possible.
