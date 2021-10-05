@@ -11,7 +11,7 @@ Optimize your program with less instrumentation.
 
 PC is only guaranteed to be correct if you install any hooks.
 
-## I get a “Unhandled CPU Exception”, why?
+## I get an “Unhandled CPU Exception”, why?
 
 Unicorn is a pure CPU emulator and usually it’s due to no handler registered for instructions like `syscall` and `SVC`. If you expect system emulation, you probably would like [qiling framework](https://github.com/qilingframework/qiling).
 
