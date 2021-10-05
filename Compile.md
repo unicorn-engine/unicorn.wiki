@@ -1,5 +1,7 @@
 This HOWTO introduces how to build Unicorn2 natively on Linux/Mac/Windows or cross-build to Windows from Linux host.
 
+Note: Please run `make clean` before you switch to `dev` branch.
+
 ## Native build on Linux/macOS
 
 This builds Unicorn2 on Linux/macOS. Note that this also applies to Apple Silicon M1 users.
@@ -26,7 +28,7 @@ $ cmake .. -DCMAKE_BUILD_TYPE=Release
 $ make
 ```
 
-### Native build on Windows, with MSVC
+## Native build on Windows, with MSVC
 
 This builds Unicorn2 on Windows, using Microsoft MSVC compiler.
 
@@ -48,7 +50,7 @@ cmake .. -G "Visual Studio 16 2019" -A "win32" -DCMAKE_BUILD_TYPE=Release
 msbuild unicorn.sln -p:Plaform=Win32 -p:Configuration=Release
 ```
 
-### Cross build from Linux host to Windows, with Mingw
+## Cross build from Linux host to Windows, with Mingw
 
 This cross-builds Unicorn2 from **Linux host** to Windows, using `Mingw` compiler.
 
@@ -66,7 +68,7 @@ $ cmake .. -DCMAKE_TOOLCHAIN_FILE=../mingw64-w64.cmake
 $ make
 ```
 
-### Native build on Windows host, with MSYS2/Mingw
+## Native build on Windows host, with MSYS2/Mingw
 
 This builds Unicorn2 on **Windows host**, using **MSYS2/Mingw** compiler.
 
@@ -88,7 +90,7 @@ mingw32-make
 
 Note that the way to build on MSYS changes as time goes, please keep in mind that always use the cmake shipped with mingw64 and choose MSYS Makefiles.
 
-### Cross build from Linux host to other architectures
+## Cross build from Linux host to other architectures
 
 This cross-builds Unicorn2 from **Linux host** to other architectures, using a cross compiler.
 
