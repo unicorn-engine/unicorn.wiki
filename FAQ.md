@@ -42,7 +42,7 @@ Yes, it’s possible but that is not Unicorn’s goal and there is no simple swi
 
 ## I'd like to make contributions, where do I start?
 
-See [TODO](https://github.com/unicorn-engine/unicorn/wiki/TODO) and [coding convention](https://github.com/unicorn-engine/unicorn/wiki/Coding-Convention
+See [milestones](https://github.com/unicorn-engine/unicorn/milestones) and [coding convention](https://github.com/unicorn-engine/unicorn/wiki/Coding-Convention
 ).
 
 ## Which qemu version is Unicorn based on?
