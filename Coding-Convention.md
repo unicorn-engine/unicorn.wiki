@@ -26,7 +26,7 @@ We won't accept any dirty fix like generating some special microcode in some spe
 
 ## Finish your fix one time
 
-Don't leave TODO in your fix unless it's really a big feature request, like adding new architecture support. For most fixes, make sure you finish all things:
+Don't leave TODO in your fix unless it's really a big feature, like adding new architecture support. For most fixes, make sure you finish all things:
 
 - If you modify the register enumeration, make sure such modification is also applied on all bindings.
 - If you are adding some new support, make sure add corresponding `UC_*` flags.
