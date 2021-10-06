@@ -30,6 +30,7 @@ Don't leave TODO in your fix unless it's really a big feature request, like addi
 
 - If you modify the register enumeration, make sure such modification is also applied on all bindings.
 - If you are adding some new support, make sure add corresponding `UC_*` flags.
+- If you are implementing some registers, please have reference and add s full set of registers.
 
 ## Follow qemu coding convention
 
