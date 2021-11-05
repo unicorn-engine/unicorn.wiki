@@ -1,4 +1,4 @@
-If you would like to make contributions to Unicorn, there are a few conventions to keep in mind.
+If you would like to make contributions to Qnicorn, there are a few conventions to keep in mind.
 
 ## The unit tests count
 
@@ -6,11 +6,11 @@ Make sure all tests are passed when you doing some modification of the codebase.
 
 ## Think twice before adding a new API
 
-As is often the case, it's tempting to add a new API to solve some specific problems. However, Unicorn tries its best to offer simple and elegant API, and thus think twice before you really would add a new API. Some examples:
+As is often the case, it's tempting to add a new API to solve some specific problems. However, Qnicorn tries its best to offer simple and elegant API, and thus think twice before you really would add a new API. Some examples:
 
-- You would like to change some specific configuration of flags of CPU model. --> Add a new `UC_MODE_*` flag.
+- You would like to change some specific configuration of flags of CPU model. --> Add a new `QC_MODE_*` flag.
 - You want a new type of hook. --> Check whether a combination of existing hooks could achieve.
-- You would like to apply your fix at runtime. --> Find the root cause and record status in `uc_struct`.
+- You would like to apply your fix at runtime. --> Find the root cause and record status in `qc_struct`.
 
 If you really would like a new API, you have to prepare for enough reason to convince us.
 
@@ -18,7 +18,7 @@ If you really would like a new API, you have to prepare for enough reason to con
 
 Sometimes, the issue is from the qemu itself and there may be already some fix applied on the upstream. In this case, you may backport specific commits to the current codebase.
 
-For example, if you find Unicorn fails to decode some ARM instructions, go to qemu 5.0.1 and check whether they could do before raising an issue.
+For example, if you find Qnicorn fails to decode some ARM instructions, go to qemu 5.0.1 and check whether they could do before raising an issue.
 
 ## No dirty fix
 
@@ -29,12 +29,12 @@ We won't accept any dirty fix like generating some special microcode in some spe
 Don't leave TODO in your fix unless it's really a big feature, like adding new architecture support. For most fixes, make sure you finish all things:
 
 - If you modify the register enumeration, make sure such modification is also applied on all bindings.
-- If you are adding some new support, make sure add corresponding `UC_*` flags.
+- If you are adding some new support, make sure add corresponding `QC_*` flags.
 - If you are implementing some registers, please have reference and add s full set of registers.
 
 ## Follow qemu coding convention
 
-Unicorn is a fork of qemu, so for code under `qemu` directory, we kindly ask you to follow [qemu coding convention](https://qemu-project.gitlab.io/qemu/devel/style.html) for your best. For example:
+Qnicorn is a fork of qemu, so for code under `qemu` directory, we kindly ask you to follow [qemu coding convention](https://qemu-project.gitlab.io/qemu/devel/style.html) for your best. For example:
 
 ```C
 void a_function(void)
