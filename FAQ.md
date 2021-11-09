@@ -9,7 +9,7 @@ Optimize your program with less instrumentation.
 
 ## Why do I get a wrong PC after emulation stops?
 
-PC is only guaranteed to be correct if you install `UC_HOOK_CODE`.
+PC is only guaranteed to be correct if you install `UC_HOOK_CODE`. This is due to the fact that updating PC is a big performance overhead during emulation.
 
 ## I get an “Unhandled CPU Exception”, why?
 
