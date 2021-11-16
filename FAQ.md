@@ -53,6 +53,14 @@ See [milestones](https://github.com/unicorn-engine/unicorn/milestones) and [codi
 
 Be sure to send pull requests for our **dev** branch only.
 
+## I can't recover from unmapped read/write even I return `true` in the hook, why?
+
+This is a minor change in memory hooks behavior between Unicorn1 and Unicorn2. To gracefully recover from memory read/write error, you have to map the invalid memory before you return true.
+
+It is due to the fact that, if users return `true` without memory mapping set up correctly, we don't know what to do next. In Unicorn1, the behavior is __undefined__ in this case but in Unicorn2 we would like to force users to set up memory mapping in the hook to continue execution.
+
+See the [sample](https://github.com/unicorn-engine/unicorn/blob/c05fbb7e63aed0b60fc2888e08beceb17bce8ac4/samples/sample_x86.c#L1379-L1393) for details.
+
 ## Which qemu version is Unicorn based on?
 
 Prior to 2.0.0, Unicorn is based on qemu 2.2.1. After that, Unicorn is based on qemu 5.0.1. 
