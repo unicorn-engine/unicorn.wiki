@@ -15,15 +15,17 @@ PC is only guaranteed to be correct if you install `UC_HOOK_CODE`. This is due t
 
 Unicorn is a pure CPU emulator and usually it’s due to no handler registered for instructions like `syscall` and `SVC`. If you expect system emulation, you probably would like [qiling framework](https://github.com/qilingframework/qiling).
 
-## I would like to instrument a specific instruction but get an `UC_ERR_HOOK`, why?
+## I would like to instrument a specific instruction but get a `UC_ERR_HOOK`, why?
 
 Currently, only a small subset of the instructions can be instrumented.
 
 On x86, all available instructions are: `in` `out` `syscall` `sysenter` `cpuid`.
 
-## Unicorn fails to emulate ARM instructions, why?
+## Emulating some instructions gives an error, what should I do?
 
-Firstly, please check whether you are emulating a THUMB insturtion. If so, please use `UC_MODE_THUMB` and make sure the starting address is odd. If it’s not the case, it might be some newer instruction sets that qemu5 doesn’t support.
+1. Some instructions are not enabled by default on some architectures. For example, you have to setup CSR on RISC-V or VFP on ARM before emulating floating-point instructions. Refer to the corresponding manual to check if you leave out possible switches in special registers.
+2. If you are on ARM, please check whether you are emulating a THUMB instruction. If so, please use `UC_MODE_THUMB` and make sure the starting address is odd. 
+3. If either is not the case, it might be some newer instruction sets that qemu5 doesn’t support.
 
 If you are still using Unicorn1, please upgrade to Unicorn2 for better support.
 
