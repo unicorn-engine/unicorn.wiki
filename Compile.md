@@ -32,7 +32,7 @@ make
 
 This builds Unicorn2 on Windows, using Microsoft MSVC compiler.
 
-- Require `cmake` & `Microsoft Visual Studio`.
+- Require `cmake` & `Microsoft Visual Studio` (>=16.8).
 
 - From Visual Studio Command Prompt, build with the following commands.
 
