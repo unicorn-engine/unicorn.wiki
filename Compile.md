@@ -1,6 +1,6 @@
 This HOWTO introduces how to build Unicorn2 natively on Linux/Mac/Windows or cross-build to Windows from Linux host.
 
-Note: Please run `make clean` before you switch to `dev` branch.
+Note: By default, cmake will build both the shared and static libraries. Use `BUILD_SHARED_LIBS` if you are using unicorn as a cmake subdirectory.
 
 ## Native build on Linux/macOS
 
