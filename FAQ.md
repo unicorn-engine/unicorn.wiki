@@ -37,6 +37,14 @@ It is due to the fact that, if users return `true` without memory mapping set up
 
 See the [sample](https://github.com/unicorn-engine/unicorn/blob/c05fbb7e63aed0b60fc2888e08beceb17bce8ac4/samples/sample_x86.c#L1379-L1393) for details.
 
+## KeyboardInterrupt is not raised during `uc.emu_start`
+
+This is intended as python [signal module](https://docs.python.org/3.10/library/signal.html) states:
+
+> A long-running calculation implemented purely in C (such as regular expression matching on a large body of text) may run uninterrupted for an arbitrary amount of time, regardless of any signals received. The Python signal handlers will be called when the calculation finishes.
+
+A workaround is to start emulation in another thread.
+
 ## How to emulate interrupts (or ticks) with Unicorn?
 
 As stated, Unicorn is a pure CPU emulator. For such emulation, you have two choices:
