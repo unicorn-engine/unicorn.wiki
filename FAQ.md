@@ -5,7 +5,7 @@ Typically, it’s due to
 - Instrumenting every instruction executed.
 - Instrumenting every memory access.
 
-Optimize your program with less instrumentation.
+Optimize your program with less instrumentation, e.g. by using `UC_HOOK_BLOCK` instead of `UC_HOOK_CODE`
 
 ## Why do I get a wrong PC after emulation stops?
 
