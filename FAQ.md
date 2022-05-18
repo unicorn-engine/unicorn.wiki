@@ -50,6 +50,17 @@ This is intended as python [signal module](https://docs.python.org/3.10/library/
 
 A workaround is to start emulation in another thread.
 
+## Editing an instruction doesn't take effect/Hooks added during emulation are not called.
+
+Unicorn is a fork of QEMU and inherits most QEMU internal mechanisms, one of which is called TB chaining. In short, every block (in most cases, a `basic block`) is translated, executed and __cached__. Therefore, any operation on cached addresses won't immediately take effect without a call to `uc_ctl_remove_cache`. Check a more detailed discussion here: [#1561](https://github.com/unicorn-engine/unicorn/issues/1561)
+
+Note, this doesn't mean you have to care about Self Modifying Code because the read/write happens within emulation (TB execution) and QEMU would handle such special cases. For technical details, refer to the [QEMU paper](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf).
+
+TLDR: To ensure any modification to an address will take effect:
+
+1. Call `uc_ctl_remove_cache` on the target address.
+2. Call `uc_reg_write` to write current PC to the PC register, if the modification happens during emulation. It restarts emulation (but doesn't quit `uc_emu_start`) on current address to re-translate the block.
+
 ## How to emulate interrupts (or ticks) with Unicorn?
 
 As stated, Unicorn is a pure CPU emulator. For such emulation, you have two choices:
