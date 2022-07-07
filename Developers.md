@@ -13,3 +13,10 @@ This is equivalent to `make headers` in Unicorn1.
 ```bash
 sh symbols.sh
 ```
+
+## Release steps
+
+- Sync docs&&changelog from Github wiki.
+- Bump version in `unicorn.h`, `setup.py`, `cargo.toml`
+- Update bindings by `make` in `bindings` directory
+- Tag && push.
