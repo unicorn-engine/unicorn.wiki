@@ -128,3 +128,18 @@ mkdir build; cd build
 cmake .. -DCMAKE_C_COMPILER=gcc-arm-linux-gnueabihf
 make
 ```
+
+## Build Python Bindings
+
+Build and install the python bindings by:
+
+``` bash
+cd bindings/python
+python3 -m pip install .
+```
+
+Without a clone:
+
+```bash
+pip3 install "git+https://github.com/unicorn-engine/unicorn@dev#subdirectory=bindings/python/"
+```
