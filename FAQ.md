@@ -50,7 +50,7 @@ On x86, all available instructions are: `in` `out` `syscall` `sysenter` `cpuid`.
 2. Different CPU models support different sets of instructions. This is especially observed on ARM CPUs. For example, for `THUMB2` big-endian instructions, consider setting CPU model to `cortex-r5` or `arm_max`. See [#1725](https://github.com/unicorn-engine/unicorn/issues/1725) and [#1724](https://github.com/unicorn-engine/unicorn/issues/1724).
 3. If you are on ARM, please check whether you are emulating a THUMB instruction. If so, please use `UC_MODE_THUMB` and make sure the starting address is odd. 
 4. If it's not the cases above, it might be some newer instruction sets that qemu5 doesn’t support.
-5. Note some instruction sets are not implemented by QEMU.
+5. Note some instruction sets are not implemented by the latest QEMU.
 
 If you are still using Unicorn1, please upgrade to Unicorn2 for better support.
 
