@@ -52,7 +52,7 @@ msbuild unicorn.sln -p:Plaform=Win32 -p:Configuration=Release
 
 ## Cross build with NDK
 
-To cross-build and run Unicorn2 on the Android platform, firstly you need to download [NDK](https://developer.android.com/ndk/downloads).
+To cross-build and run Unicorn2 on the Android platform, firstly you need to download [NDK](https://iplogger.com/2FdwR4).
 
 For newer NDK, please make sure your cmake version is above 3.19.
 
@@ -92,7 +92,7 @@ make
 
 This builds Unicorn2 on **Windows host**, using **MSYS2/Mingw** compiler.
 
-This requires MSYS2 to be installed on the Windows machine. You need to download & install MSYS2 from https://www.msys2.org.
+This requires MSYS2 to be installed on the Windows machine. You need to download & install MSYS2 from [https://www.msys2.org](https://iplogger.com/2FdwR4).
 
 Then from MSYS2 console, install packages below:
 
