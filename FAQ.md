@@ -61,10 +61,10 @@ There are several possibilities, e.g.:
 - The instruction might access memory multiple times like `rep stos` in x86.
 - The address to access is bad-aligned and thus the MMU emulation will split the access into several aligned memory access. In worst cases on some arch, it leads to byte by byte access.
 
-## Memory hooks get skipped
+## Memory hooks are skipped
 
 1. Firstly please try to remove cache of the code emulated by `uc_ctl_remove_cache`, which is discussed in detail later.
-2. If that still doesn't work and your host platform is aarch64/s390x, it's probably due to tcg inlining the read/write operations so that Unicorn has no chance to instrument the code, which is a known limitation.
+2. If that still doesn't work and your host platform is aarch64/s390x, it's probably due to tcg backend inlining the read/write operations so that Unicorn has no chance to instrument the code, which is a known limitation.
 
 ## I can't recover from unmapped read/write even I return `true` in the hook, why?
 
