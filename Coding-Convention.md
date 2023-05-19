@@ -8,9 +8,9 @@ Make sure all tests are passed when you doing some modification of the codebase.
 
 As is often the case, it's tempting to add a new API to solve some specific problems. However, Unicorn tries its best to offer simple and elegant API, and thus think twice before you really would add a new API. Some examples:
 
-- You would like to change some specific configuration of flags of CPU model. --> Add a new `UC_MODE_*` flag.
+- You would like to change some specific configuration of flags of CPU model. --> Add a new `UC_MODE_*` or `UC_CTL_*` flag.
 - You want a new type of hook. --> Check whether a combination of existing hooks could achieve.
-- You would like to apply your fix at runtime. --> Find the root cause and record status in `uc_struct`.
+- You would like to apply your fix at runtime. --> Find the root cause and record the status in `uc_struct`.
 
 If you really would like a new API, you have to prepare for enough reason to convince us.
 
