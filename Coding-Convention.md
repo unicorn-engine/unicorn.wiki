@@ -12,7 +12,7 @@ As is often the case, it's tempting to add a new API to solve some specific prob
 - You want a new type of hook. --> Check whether a combination of existing hooks could achieve.
 - You would like to apply your fix at runtime. --> Find the root cause and record the status in `uc_struct`.
 
-If you really would like a new API, you have to prepare for enough reason to convince us.
+If you really would like a new API, you have to prepare for enough reason to convince us and we are open to API discussion.
 
 ## Check against qemu whenever possible
 
