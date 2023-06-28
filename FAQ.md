@@ -196,6 +196,7 @@ Taken from [#1789](https://github.com/unicorn-engine/unicorn/issues/1789).
 
 For further explanation, refer to related ARM documents. Here is an incomplete list:
 
+- [System register control of pointer authentication](https://developer.arm.com/documentation/ddi0487/latest/)
 - [EnIA & EnIB](https://developer.arm.com/documentation/ddi0595/2021-12/AArch64-Registers/SCTLR-EL1--System-Control-Register--EL1-?lang=en#fieldset_0-31_31-1)
 - [HCR.API](https://developer.arm.com/documentation/ddi0601/2020-12/AArch64-Registers/HCR-EL2--Hypervisor-Configuration-Register?lang=en#fieldset_0-41_41-1)
 
