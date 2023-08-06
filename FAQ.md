@@ -202,6 +202,10 @@ For further explanation, refer to related ARM documents. Here is an incomplete l
 
 Note you could find the definitions of these registers at the end of corresponding documents.
 
+## I debug my application but soon get an access violation inside unicorn.
+
+This is intended for Windows. See discussion in [#1841](https://github.com/unicorn-engine/unicorn/issues/1841).
+
 ## Which qemu version is Unicorn based on?
 
 Prior to 2.0.0, Unicorn is based on qemu 2.2.1. After that, Unicorn is based on qemu 5.0.1. 
