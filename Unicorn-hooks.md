@@ -1,4 +1,5 @@
-# Unicorn hooks
+## Introduction
+
 In general, all the hooks can be bound to a region of the emulated memory, so that they will only fire when that region is reached (or accessed). The hooks are also stored in a list, so the more hooks that you add, the more processing that is needed by the system to dispatch them. This can make your emulation slow down if you have a lot of hooks present.
 
 Some hooks can return a value, which if non-0 will abort execution.
