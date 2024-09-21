@@ -11,7 +11,7 @@ Optimize your program with less instrumentation, e.g. by using `UC_HOOK_BLOCK` i
 
 Updating PC is a very large overhead (10x slower in the worst case, see FAQ above) for emulation so the PC sync guarantee is explained below in several cases:
 
-- A `UC_HOOK_CODE` hook is installed. In this case, the PC is sync-ed _everywhere_ within the effective range of the hook. However, on some architectures, the PC might be sync-ed all the time if any hook is installed in any range. Note using `count` in `uc_emu_start` implies installing a `UC_HOOK_CODE` hook.
+- A `UC_HOOK_CODE` hook is installed. In this case, the PC is sync-ed _everywhere_ within the effective range of the hook. However, on some architectures, the PC might by sync-ed all the time if the hook is installed in any range. Note using `count` in `uc_emu_start` implies installing a `UC_HOOK_CODE` hook.
 - A `UC_HOOK_MEM_READ` or `UC_HOOK_MEM_WRITE` hook is installed. In this case, the PC is sync-ed exactly before any read/write events within the effective range of the hook.
 - Emulation (`uc_emu_start`) terminates without any exception. In this case, the PC will point to the next instruction.
 - No hook mentioned above is installed and emulation terminates with exceptions. In this case, the PC is sync-ed at the basic block boundary, in other words, the first instruction of the basic block where the exception happens.
@@ -60,11 +60,6 @@ There are several possibilities, e.g.:
 
 - The instruction might access memory multiple times like `rep stos` in x86.
 - The address to access is bad-aligned and thus the MMU emulation will split the access into several aligned memory access. In worst cases on some arch, it leads to byte by byte access.
-
-## Memory hooks are skipped
-
-1. Firstly please try to remove cache of the code emulated by `uc_ctl_remove_cache`, which is discussed in detail later.
-2. If that still doesn't work and your host platform is aarch64/s390x, it's probably due to tcg backend inlining the read/write operations so that Unicorn has no chance to instrument the code, which is a known limitation.
 
 ## I can't recover from unmapped read/write even I return `true` in the hook, why?
 
@@ -118,15 +113,6 @@ To provide end users with simple API, Unicorn does lots of dirty hacks within qe
 
 Yes, it’s possible but that is not Unicorn’s goal and there is no simple switch in qemu to disable softmmu.
 
-## I'd like to make contributions, where do I start?
-
-See [milestones](https://github.com/unicorn-engine/unicorn/milestones) and [coding convention](https://github.com/unicorn-engine/unicorn/wiki/Coding-Convention
-).
-
-Be sure to send pull requests for our **dev** branch only.
-
-## How can I interact with MMU/TLB?
-
 Starting from 2.0.2, Unicorn will emulate the MMU depending on the emulated architecture without further hacks. That said, Unicorn offers the full ability of the target MMU implementation. While this enables more possibilities of Uncorn, it has a few drawbacks:
 
 - As previous question points out already, some memory regions are not writable/executable.
@@ -137,75 +123,82 @@ Therefore, if you still prefer the previous `paddr = vaddr` simple mapping, we h
 
 In theory, `UC_TLB_VIRTUAL` will achieve better performance as it skips all MMU details, though not benchmarked.
 
-## Does Unicorn support ARM PAC (Pointer Authentication)?
+## Something is wrong - I would like to dig deeper
 
-Yes! However, Unicorn by default disables it and enabling it involves a few coding and document reading.
+Unicorn uses at several places logging by the qemu implementation.
+This might provide a first glance what could be wrong.
 
-TLDR:
+The logs contains optionally the filename and the line number including
+additional messages to indicate what is happening.
+However, the qemu logs are partially commented-out and incomplete, but give it a try.
+You might want to dig deeper - and add your own log messages where you expect or try to find the bug.
 
-Taken from [#1789](https://github.com/unicorn-engine/unicorn/issues/1789).
+To enable logs, you must recompile Unicorn with `-DUNICORN_LOGGING=yes` to cmake.
 
-```C
-    uc_arm64_cp_reg reg;
+Logs are written in different log levels, which might result into a very verbose logging if enabled.
+To control the log level information, two environment variables could be used.
 
-    // SCR_EL3
-    reg.op0 = 0b11;
-    reg.op1 = 0b110;
-    reg.crn = 0b0001;
-    reg.crm = 0b0001;
-    reg.op2 = 0b000;
+`UNICORN_LOG_LEVEL` and `UNICORN_LOG_DETAIL_LEVEL`.
 
-    err = uc_reg_read(uc, UC_ARM64_REG_CP_REG, &reg);
-    assert(err == UC_ERR_OK);
+These environment variables are parsed into `uint32_t` values once, (due to performance reasons)
+so set these environment variables before you execute any line of Unicorn.
+Allowed are hexa-decimal, decimal and octal values, which fits into a buffer of 10 chars. (see stroul for details).
 
-    // NS && RW && API
-    reg.val |= (1 | (1<<10) | (1<<17));
+To define how detailed and what should be logged, use the following environment variables:
 
-    err = uc_reg_write(uc, UC_ARM64_REG_CP_REG, &reg);
-    assert(err == UC_ERR_OK);
+- `UNICORN_LOG_LEVEL`=\<32bit mask\>
+  - The qemu bit mask what should be logged.
+  - Use the value of `UINT32_MAX` to log everything.
+  - If no bit is set in the mask, there will be no logging.
+- `UNICORN_LOG_DETAIL_LEVEL`=\<level\>
+  - The level defines how the filename and line is constructed.
+    - 0: no filename and no line is used.
+    - 1: full filename including the leading path is used with line information.
+    - 2: just the filename with line information. It might be a little confusing,
+    as the file name can be used in several places.
+  - If unsure or unwanted, leave this variable undefined or set it to 0.
 
-    // SCTLR_EL1
-    reg.op0 = 0b11;
-    reg.op1 = 0b000;
-    reg.crn = 0b0001;
-    reg.crm = 0b0000;
-    reg.op2 = 0b000;
+As an example to set up the environment for python correctly, see the example below.
 
-    err = uc_reg_read(uc, UC_ARM64_REG_CP_REG, &reg);
-    assert(err == UC_ERR_OK);
-
-    // EnIA && EnIB
-    reg.val |= (1<<31) | (1<<30);
-
-    err = uc_reg_write(uc, UC_ARM64_REG_CP_REG, &reg);
-    assert(err == UC_ERR_OK);
-    
-    // HCR_EL2
-    reg.op0 = 0b11;
-    reg.op1 = 0b100;
-    reg.crn = 0b0001;
-    reg.crm = 0b0001;
-    reg.op2 = 0b000;
-
-    // HCR.API
-    reg.val |= (1ULL<<41);
-
-    err = uc_reg_write(uc, UC_ARM64_REG_CP_REG, &reg);
-    assert(err == UC_ERR_OK);
+```python
+import os
+os.environ['UNICORN_LOG_LEVEL'] = "0xFFFFFFFF" # verbose - print anything 
+os.environ['UNICORN_LOG_DETAIL_LEVEL'] = "1" # full filename with line info
 ```
 
-For further explanation, refer to related ARM documents. Here is an incomplete list:
+Please note that file names are statically compiled in and can reveal the paths
+of the file system used during compilation.
 
-- [System register control of pointer authentication](https://developer.arm.com/documentation/ddi0487/latest/)
-- [EnIA & EnIB](https://developer.arm.com/documentation/ddi0595/2021-12/AArch64-Registers/SCTLR-EL1--System-Control-Register--EL1-?lang=en#fieldset_0-31_31-1)
-- [HCR.API](https://developer.arm.com/documentation/ddi0601/2020-12/AArch64-Registers/HCR-EL2--Hypervisor-Configuration-Register?lang=en#fieldset_0-41_41-1)
+## My code does not do what I would expect - is this a bug?
 
-Note you could find the definitions of these registers at the end of corresponding documents.
+Please create an github issue and provide as much details as possible.
 
-## I debug my application but soon get an access violation inside unicorn.
+- [ ] Simplified version of your script / source
+  - Make sure that "no" external dependencies are needed.
+  - E.g. remove additional use of capstone or CTF tools.
+- [ ] Used Unicorn git-hash commit
+  - Make sure to exclude any changes of you made in unicorn.
+  - Alternativily provide the repo link to your commit.
+- [ ] Detailed explaination what is expected
+  - Try to verify if the instructions can be processed by qemu.
+  - Dumping the registers of unicorn and qemu helps a lot.
+- [ ] Detailed explaination what is observed
+  - Describe what's going on (and what you might think about it).
+- [ ] Output from your executed script
+  - You might have additional log messages which could be helpful.
+- [ ] Output from the qemu-logs
+  - Try to gather more informations by enabling the qemu logging.
+- [ ] More details
+  - Attach more details to help reproduce the bug.
+  - Like attaching a repo link to the CTF challenge containing the binary or source code.
 
-This is intended for Windows. See discussion in [#1841](https://github.com/unicorn-engine/unicorn/issues/1841).
+## I'd like to make contributions, where do I start?
+
+See [milestones](https://github.com/unicorn-engine/unicorn/milestones) and [coding convention](https://github.com/unicorn-engine/unicorn/wiki/Coding-Convention
+).
+
+Be sure to send pull requests for our **dev** branch only.
 
 ## Which qemu version is Unicorn based on?
 
-Prior to 2.0.0, Unicorn is based on qemu 2.2.1. After that, Unicorn is based on qemu 5.0.1. 
+Prior to 2.0.0, Unicorn is based on qemu 2.2.1. After that, Unicorn is based on qemu 5.0.1.
