@@ -233,9 +233,13 @@ For further explanation, refer to related ARM documents. Here is an incomplete l
 - [HCR.API](https://developer.arm.com/documentation/ddi0601/2020-12/AArch64-Registers/HCR-EL2--Hypervisor-Configuration-Register?lang=en#fieldset_0-41_41-1)
 Note you could find the definitions of these registers at the end of corresponding documents.
 
+## I debug my application but soon get an access violation inside unicorn.
+
+This is intended for Windows. See discussion in [#1841](https://github.com/unicorn-engine/unicorn/issues/1841).
+
 ## My code does not do what I would expect - is this a bug?
 
-Please create an github issue and provide as much details as possible.
+Please create a github issue and provide as many details as possible.
 
 - [ ] Simplified version of your script / source
   - Make sure that "no" external dependencies are needed.
@@ -255,10 +259,6 @@ Please create an github issue and provide as much details as possible.
 - [ ] More details
   - Attach more details to help reproduce the bug.
   - Like attaching a repo link to the CTF challenge containing the binary or source code.
-
-## I debug my application but soon get an access violation inside unicorn.
-
-This is intended for Windows. See discussion in [#1841](https://github.com/unicorn-engine/unicorn/issues/1841).
 
 ## I'd like to make contributions, where do I start?
 
