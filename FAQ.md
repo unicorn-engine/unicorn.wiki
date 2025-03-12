@@ -36,7 +36,7 @@ ldr x0, [x1] <--- exception here and PC sync-ed here
 
 ## I get an “Unhandled CPU Exception”, why?
 
-Unicorn is a pure CPU emulator and usually it’s due to no handler registered for instructions like `syscall` and `SVC`. If you expect system emulation, you probably would like [qiling framework](https://github.com/qilingframework/qiling).
+Unicorn is a pure CPU emulator and usually it’s due to no handler registered for instructions like `syscall` and `SVC`. If you expect syscall and userland emulation, you probably would like [qiling framework](https://github.com/qilingframework/qiling).
 
 ## I would like to instrument a specific instruction but get a `UC_ERR_HOOK`, why?
 
