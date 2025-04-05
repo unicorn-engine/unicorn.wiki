@@ -17,6 +17,6 @@ sh symbols.sh
 ## Release steps
 
 - Sync docs&&changelog from Github wiki.
-- Bump version in `unicorn.h`, `CMakeLists.txt`, `setup.py`, `Cargo.toml`, `UnicornEngine.fsproj`, `UnicornSamples.csproj`
+- Bump version in `unicorn.h`, `CMakeLists.txt`, `setup.py`, `Cargo.toml`, `UnicornEngine.fsproj`, `UnicornSamples.csproj`, `version.rb`
 - Update bindings by `make` in `bindings` directory
 - Tag && push.
