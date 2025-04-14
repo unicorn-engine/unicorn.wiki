@@ -14,6 +14,11 @@ This is equivalent to `make headers` in Unicorn1.
 sh symbols.sh
 ```
 
+## BE Ports
+
+- Register size must be exactly matched.
+- `uc_mem_write/read` needs to care about endianness while `uc_reg_read/write` does not.
+
 ## Release steps
 
 - Sync docs&&changelog from Github wiki.
