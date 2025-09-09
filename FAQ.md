@@ -10,7 +10,7 @@ Optimize your program with less instrumentation, e.g. by using `UC_HOOK_BLOCK` i
 ## Why do I get a wrong PC after emulation stops?
 
 <details>
-  <summary>For version < 2.2.0</summary>
+  <summary>For version < 2.1.4 </summary>
   
 Updating PC is a very large overhead (10x slower in the worst case, see FAQ above) for emulation so the PC sync guarantee is explained below in several cases:
 
@@ -40,7 +40,7 @@ ldr x0, [x1] <--- exception here and PC sync-ed here
 </details>
 
 <details>
-  <summary>For version >= 2.2.0 </summary>
+  <summary>For version >= 2.1.4 </summary>
 
 We should always have valid PC all the time. Please report an issue for your case.
 
